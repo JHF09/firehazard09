@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Hazard - A Novel About Passion & Purpose</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #2a2a2a;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff6b35;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(0, 0, 0, 0.8) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600"/><circle cx="200" cy="150" r="80" fill="%23ff6b35" opacity="0.1"/><circle cx="1000" cy="400" r="120" fill="%23ff6b35" opacity="0.08"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 10;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(255, 107, 53, 0.5);
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #ff6b35;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            border-color: #ff6b35;
+            color: #ff6b35;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Themes Section */
+        .themes {
+            background: #f5f5f5;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ff6b35;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #ff6b35;
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .theme-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .theme-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .theme-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Characters Section */
+        .characters {
+            background: #0a0a0a;
+            padding: 4rem 2rem;
+            color: white;
+        }
+
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .character-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid #ff6b35;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .character-card:hover::before {
+            left: 100%;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .character-card h3 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .character-role {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .character-card p {
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        /* Story Section */
+        .story {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 4rem 2rem;
+        }
+
+        .story-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-content h3 {
+            color: #ff6b35;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .story-content p {
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: justify;
+            line-height: 1.9;
+        }
+
+        /* Quote Section */
+        .quote {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            font-size: 2rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #888;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #ff6b35;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            nav a {
+                margin: 0 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#themes">Themes</a>
+        <a href="#characters">Characters</a>
+        <a href="#story">Story</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Fire Hazard</h1>
+            <p class="subtitle">"It's not how big the house is.<br>It's how happy the house is."</p>
+            <p>A story about passion, purpose, and the courage to choose honest work over societal expectations. Where fire tests the bonds between a glass cleaner, a rapper, and a girl searching for identity—and where true wealth is measured in love, not status.</p>
+            <a href="#story" class="cta-button">Read the Story</a>
+        </div>
+    </section>
+
+    <section class="themes">
+        <h2 class="section-title">Core Themes</h2>
+        <div class="themes-grid">
+            <div class="theme-card">
+                <h3>🔥 Passion Over Pressure</h3>
+                <p>Following your true calling, even when the world tells you that honest work is beneath you. The courage to be happy instead of successful in society's eyes.</p>
+            </div>
+            <div class="theme-card">
+                <h3>💰 True Wealth</h3>
+                <p>Wealth is not measured by the size of your house or your social status, but by the love and happiness within it. Money earned honestly is freedom.</p>
+            </div>
+            <div class="theme-card">
+                <h3>👨‍👩‍👧 Family & Bonds</h3>
+                <p>The unbreakable bonds formed through shared struggle. Real family doesn't compare or judge—it supports and believes in you unconditionally.</p>
+            </div>
+            <div class="theme-card">
+                <h3>🎭 Identity & Purpose</h3>
+                <p>Breaking free from expectations to forge your own identity. Discovering who you are beyond your parents' ambitions or society's standards.</p>
+            </div>
+            <div class="theme-card">
+                <h3>🎵 Art & Authenticity</h3>
+                <p>The power of creative expression to heal and unite. When people come together through passion, they become unbreakable.</p>
+            </div>
+            <div class="theme-card">
+                <h3>⚖️ Accountability & Redemption</h3>
+                <p>The journey to take responsibility for your actions and find redemption. Growth comes through facing consequences and choosing change.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="characters">
+        <h2 class="section-title" style="color: #ff6b35;">The Characters</h2>
+        <div class="characters-grid">
+            <div class="character-card">
+                <h3>The Glass Cleaner</h3>
+                <p><strong>The Journey:</strong> A man who chose passion over prestige, finding happiness in honest work until love makes him question everything. He learns that no job is beneath you, and true wealth is having someone to share it with.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Girl of Necessity</h3>
+                <p><strong>The Journey:</strong> Born from hardship, she embraces the honest life. But trauma and pressure lead her down a dark path. Her journey is about accountability, mental health, and finding belonging.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Rapper</h3>
+                <p><strong>The Journey:</strong> Verbally crushed by parental expectations, he values his dreams more than family approval. His scripts represent hope—until they're destroyed. He learns that real family means having each other's backs.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Rich Son</h3>
+                <p><strong>The Journey:</strong> Born into privilege but with no identity of his own. A beating teaches him what his father's name can't buy: humanity. He joins the band to discover who he really is.</p>
+            </div>
+            <div class="character-card">
+                <h3>Their Son</h3>
+                <p><strong>The Journey:</strong> Growing up in a happy house, he learns that love matters more than possessions. His parents teach him that good behavior comes with rewards, shaping him into a person of integrity.</p>
+            </div>
+            <div class="character-card">
+                <h3>The Company Elite</h3>
+                <p><strong>The Antagonist:</strong> They represent everything wrong with society—obsessed with status, blind to humanity, and unable to find happiness despite having everything. They show us what we don't want to become.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote">
+        "They all suffer from parental stuff. But in the end, they had each other's back when fire almost destroyed everything. They survived. They didn't give up on their lives or dreams. They are not just dreamers. They are human."
+    </section>
+
+    <section class="story" id="story">
+        <div class="story-content">
+            <h2 style="color: #ff6b35; text-align: center; margin-bottom: 2rem;">The Story</h2>
+            
+            <h3>Act I: The Foundation</h3>
+            <p>A man with OCD finds peace in cleaning. It's not prestigious, but it's honest work. His parents push him toward a medical degree, but he chooses his passion. He's happy—until a woman enters his life and forces him to question everything.</p>
+            <p>As comparisons and societal pressure mount, he faces a breaking point. But then he sees a peacock, and realizes something profound: he doesn't care about society's standards. He's earning honest money and living a good life.</p>
+
+            <h3>Act II: Convergence</h3>
+            <p>He finds a girl living the same honest life by necessity. They fall in love with the idea of happiness over wealth. They build a home where love matters more than size, and raise a child who learns that good behavior and love are intertwined.</p>
+            <p>Meanwhile, three other teenagers suffer under different oppressions: one crushed by parental expectations of stardom, one born into hollow privilege, one fatherless and searching. They find each other through music—their passion.</p>
+
+            <h3>Act III: The Fire</h3>
+            <p>When fire strikes, each person reveals their true self. The glass cleaner saves his family first. The rapper retrieves his scripts—his dreams—not his family, because his family taught him cruelty. The rich boy saves the girl he loves.</p>
+            <p>The girl's trauma leads to a conscious act of violence, setting a fire that kills. She's hospitalized in a system that breaks her further. But her friends don't abandon her—they become her family.</p>
+
+            <h3>Epilogue: New Beginnings</h3>
+            <p>When another fire threatens to destroy everything, they survive together. The three rise to success and fame—not because they were dreamers, but because they were human. They persisted. They loved. They fought.</p>
+            <p>The girl, while successful, remains isolated by her past. But the others? They found everything: success, wealth, and most importantly, each other. They learned that passion, when pursued with integrity, leads to everything worth having.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Fire Hazard. A story about passion, purpose, and what it means to be human.</p>
+        <p>Where fire tests us all, and love defines us.</p>
+    </footer>
+</body>
+</html>
